@@ -58,17 +58,6 @@ namespace Mixpanel.NET {
             return value.ToString("s");
         }
 
-        public static string ComputeSignature(this IDictionary<string, object> values, string apiSecret) {
-            var query = "";
-            foreach (var value in values.OrderBy(v => v.Key))
-            {
-                query += value.Key + "=" + value.Value.ToString();
-            }
-
-            query += apiSecret;
-            return query.CalculateMD5Hash();
-        }
-
         public static string CalculateMD5Hash(this string input)
         {
             // step 1, calculate MD5 hash from input
