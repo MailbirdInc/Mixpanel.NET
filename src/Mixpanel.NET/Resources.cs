@@ -13,12 +13,6 @@
             return proxy + "/engage";
         }
 
-        public static string Export(string method, string proxy = null)
-        {
-            proxy = proxy ?? MixpanelWebUrl;
-            return proxy + "/api/2.0/" + method +"/";
-        }
-
         public static string Query(string method, string proxy = null)
         {
             proxy = proxy ?? MixpanelWebUrl;
